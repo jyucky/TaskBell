@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="oOy4ggUEVmpuAYvOcrVU" name="ページ-1">
-        <mxGraphModel dx="1991" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1782" dy="531" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -22,7 +22,7 @@
                 <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="課題を見る" vertex="1">
                     <mxGeometry height="60" width="120" x="480" y="255" as="geometry"/>
                 </mxCell>
-                <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="□1件保存する" vertex="1">
+                <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="✅️1件追加する" vertex="1">
                     <mxGeometry height="60" width="120" x="200" y="350" as="geometry"/>
                 </mxCell>
                 <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="課題を思い出す" vertex="1">
@@ -88,10 +88,10 @@
                 <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-26" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div&gt;通知機能&lt;/div&gt;" vertex="1">
                     <mxGeometry height="50" width="120" x="-70" y="536" as="geometry"/>
                 </mxCell>
-                <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="手動保存する" vertex="1">
+                <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="□手動保存する" vertex="1">
                     <mxGeometry height="60" width="120" x="340" y="350" as="geometry"/>
                 </mxCell>
-                <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="複数保存する" vertex="1">
+                <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="✅️複数追加する" vertex="1">
                     <mxGeometry height="60" width="120" x="200" y="440" as="geometry"/>
                 </mxCell>
                 <mxCell id="r4QJP6ZpQNKZdfGoNFJ1-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="自動保存する" vertex="1">
