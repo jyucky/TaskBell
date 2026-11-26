@@ -1,8 +1,12 @@
 package com.example;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.List;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -62,7 +66,7 @@ public class MainController {
     @FXML
     private Button saveBtn;
 
-    public class TaskItem {
+    public static class TaskItem {
         private LocalDate deadline;
         private int priority;
         private String course;
@@ -92,7 +96,11 @@ public class MainController {
         }
     }
 
-    private static String FILE_PATH = "TaskData.json";
+    private static final String FILE_PATH = "TaskData.json";
+
+    private final ObjectMapper mapper = JsonMapper.builder()
+        .findAndAddModules()
+        .build();
 
     @FXML
     private void initialize() {
@@ -118,29 +126,17 @@ public class MainController {
         });
 
         saveBtn.setOnAction(e -> {
-            tableView.getItems().forEach(item -> {
-                save(item.getDeadline(), item.getPriority(), item.getCourse(), item.getContent());
-            });
-
+            save(tableView.getItems());
         });
-
     };
 
-    public void save(LocalDate deadline, int priority, String course, String content) {
-        String saveData = """
-                    {
-                        "deadline": "%s",
-                        "priority": %d,
-                        "course": "%s",
-                        "content": "%s"
-                    }
-                """.formatted(deadline, priority, course, content);
-
+    public void save(List<TaskItem> taskItems) {
         try {
-            Files.writeString(Path.of(FILE_PATH), saveData);
+            String jsonData = mapper.writeValueAsString(taskItems);
+            Files.writeString(Path.of(FILE_PATH), jsonData);
+
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 }
