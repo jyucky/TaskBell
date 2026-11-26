@@ -20,14 +20,15 @@
         </columns>
       </TableView>
       <Label fx:id="dealinelabel" layoutX="14.0" layoutY="421.0" text="期限日" />
-      <Label fx:id="priorityLabel" layoutX="91.0" layoutY="421.0" text="優先度" />
-      <Label fx:id="courseLabel" layoutX="146.0" layoutY="420.0" text="講義名" />
+      <Label fx:id="priorityLabel" layoutX="139.0" layoutY="421.0" text="優先度" />
+      <Label fx:id="courseLabel" layoutX="190.0" layoutY="421.0" text="講義名" />
       <Label fx:id="contentLabel" layoutX="389.0" layoutY="421.0" text="内容" />
-      <TextField fx:id="priorityField" layoutX="91.0" layoutY="446.0" prefHeight="26.0" prefWidth="43.0" />
-      <TextField fx:id="courseField" layoutX="146.0" layoutY="445.0" prefHeight="26.0" prefWidth="234.0" />
+      <TextField fx:id="priorityField" layoutX="139.0" layoutY="446.0" prefHeight="26.0" prefWidth="43.0" />
+      <TextField fx:id="courseField" layoutX="190.0" layoutY="445.0" prefHeight="26.0" prefWidth="190.0" />
       <TextField fx:id="contentField" layoutX="389.0" layoutY="446.0" prefHeight="26.0" prefWidth="240.0" />
-      <Button fx:id="addBtn" layoutX="643.0" layoutY="447.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="66.0" text="追加" />
+      <Button fx:id="addBtn" layoutX="643.0" layoutY="445.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="66.0" text="追加" />
       <Button fx:id="saveBtn" layoutX="643.0" layoutY="483.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="66.0" text="保存" />
-      <DatePicker fx:id="deadlinePicker" layoutX="17.0" layoutY="445.0" prefHeight="26.0" prefWidth="66.0" />
+      <Button fx:id="delBtn" layoutX="562.0" layoutY="483.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="66.0" text="削除" />
+      <DatePicker fx:id="deadlinePicker" layoutX="17.0" layoutY="445.0" prefHeight="26.0" prefWidth="114.0" />
    </children>
 </AnchorPane>

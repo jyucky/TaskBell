@@ -19,6 +19,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class MainController {
+
     @FXML
     private TableView<TaskItem> tableView;
 
@@ -66,6 +67,9 @@ public class MainController {
 
     @FXML
     private Button saveBtn;
+    
+    @FXML
+    private Button delBtn;
 
     public static class TaskItem {
         private LocalDate deadline;
