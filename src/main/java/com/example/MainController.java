@@ -1,5 +1,7 @@
 package com.example;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 
 import javafx.fxml.FXML;
@@ -41,7 +43,7 @@ public class MainController {
 
     @FXML
     private Label contentLabel;
-    
+
     @FXML
     private DatePicker deadlinePicker;
 
@@ -61,35 +63,37 @@ public class MainController {
     private Button saveBtn;
 
     public class TaskItem {
-            private LocalDate deadline;
-            private int priority;
-            private String course;
-            private String content;
+        private LocalDate deadline;
+        private int priority;
+        private String course;
+        private String content;
 
-            public TaskItem(LocalDate deadline, int priority, String course, String content) {
-                this.deadline = deadline;
-                this.priority = priority;
-                this.course = course;
-                this.content = content;
-            }
-
-            public LocalDate getDeadline() {
-                return deadline;
-            }
-
-            public int getPriority() {
-                return priority;
-            }
-
-            public String getCourse() {
-                return course;
-            }
-
-            public String getContent() {
-                return content;
-            }
+        public TaskItem(LocalDate deadline, int priority, String course, String content) {
+            this.deadline = deadline;
+            this.priority = priority;
+            this.course = course;
+            this.content = content;
         }
-    
+
+        public LocalDate getDeadline() {
+            return deadline;
+        }
+
+        public int getPriority() {
+            return priority;
+        }
+
+        public String getCourse() {
+            return course;
+        }
+
+        public String getContent() {
+            return content;
+        }
+    }
+
+    private static String FILE_PATH = "TaskData.json";
+
     @FXML
     private void initialize() {
         deadlineColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, LocalDate>("deadline"));
@@ -112,7 +116,31 @@ public class MainController {
             courseField.clear();
             contentField.clear();
         });
+
+        saveBtn.setOnAction(e -> {
+            tableView.getItems().forEach(item -> {
+                save(item.getDeadline(), item.getPriority(), item.getCourse(), item.getContent());
+            });
+
+        });
+
     };
+
+    public void save(LocalDate deadline, int priority, String course, String content) {
+        String saveData = """
+                    {
+                        "deadline": "%s",
+                        "priority": %d,
+                        "course": "%s",
+                        "content": "%s"
+                    }
+                """.formatted(deadline, priority, course, content);
+
+        try {
+            Files.writeString(Path.of(FILE_PATH), saveData);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
 }
-
-
