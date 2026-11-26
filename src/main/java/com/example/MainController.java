@@ -1,5 +1,6 @@
 package com.example;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 
@@ -72,6 +73,8 @@ public class MainController {
         private String course;
         private String content;
 
+        public TaskItem() { }
+
         public TaskItem(LocalDate deadline, int priority, String course, String content) {
             this.deadline = deadline;
             this.priority = priority;
@@ -79,6 +82,7 @@ public class MainController {
             this.content = content;
         }
 
+        //getter
         public LocalDate getDeadline() {
             return deadline;
         }
@@ -93,6 +97,23 @@ public class MainController {
 
         public String getContent() {
             return content;
+        }
+
+        //setter
+        public void setDeadline(LocalDate deadline) {
+            this.deadline = deadline;
+        }
+
+        public void setPriority(int priority) {
+            this.priority = priority;
+        }
+
+        public void setCourse(String course) {
+            this.course = course;
+        }
+
+        public void setContent(String content) {
+            this.content = content;
         }
     }
 
@@ -109,6 +130,9 @@ public class MainController {
         courseColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, String>("course"));
         contentColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, String>("content"));
 
+        load(); //起動時の自動ロード
+
+        //追加ボタン
         addBtn.setOnAction(e -> {
             LocalDate deadline = deadlinePicker.getValue();
             int priority = Integer.parseInt(priorityField.getText());
@@ -125,6 +149,7 @@ public class MainController {
             contentField.clear();
         });
 
+        //保存ボタン
         saveBtn.setOnAction(e -> {
             save(tableView.getItems());
         });
@@ -135,6 +160,19 @@ public class MainController {
             String jsonData = mapper.writeValueAsString(taskItems);
             Files.writeString(Path.of(FILE_PATH), jsonData);
 
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void load(){
+        if (!Files.exists(Path.of(FILE_PATH))) {
+            return;
+        }
+        try{
+            String jsonData = Files.readString(Path.of(FILE_PATH));
+            List<TaskItem> taskItems = mapper.readValue(jsonData, new TypeReference<List<TaskItem>>() {});
+            tableView.getItems().addAll(taskItems);
         } catch (Exception e) {
             e.printStackTrace();
         }
