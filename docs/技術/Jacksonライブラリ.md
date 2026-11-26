@@ -20,7 +20,8 @@
       <version>2.23.0</version>
 	</dependency>
 ```
-  
+参考: https://style.potepan.com/articles/17019.html
+
   - 標準では日付型の扱いができないので、`jackson-datatype-jsr310`を追加する必要がある。
   - import文は以下
 ```
@@ -41,3 +42,4 @@
 	- `new TypeReference` 複雑な型情報を入れておくための専用クラス
 	- `<List<TaskItem>>` TypeReferenceの<>の中にTaskItemのListと書き込む
 	- `{}`は匿名クラスとしてインスタンス化
+	- [参考](https://qiita.com/opengl-8080/items/b613b9b3bc5d796c840c#%E5%9E%8B%E5%BC%95%E6%95%B0%E3%82%92%E6%8C%81%E3%81%A4%E3%82%AF%E3%83%A9%E3%82%B9%E3%82%92%E3%83%87%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%A9%E3%82%A4%E3%82%BA%E3%81%99%E3%82%8B)
