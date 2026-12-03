@@ -67,7 +67,7 @@ public class MainController {
 
     @FXML
     private Button saveBtn;
-    
+
     @FXML
     private Button delBtn;
 
@@ -157,6 +157,11 @@ public class MainController {
         saveBtn.setOnAction(e -> {
             save(tableView.getItems());
         });
+
+        //削除ボタン
+        delBtn.setOnAction(e -> {
+            delete();
+        });
     };
 
     public void save(List<TaskItem> taskItems) {
@@ -179,6 +184,14 @@ public class MainController {
             tableView.getItems().addAll(taskItems);
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public void delete(){
+        TaskItem selectedItems = tableView.getSelectionModel().getSelectedItem();
+        if (selectedItems != null) {
+            tableView.getItems().remove(selectedItems);
+            tableView.getSelectionModel().clearSelection();
         }
     }
 }
