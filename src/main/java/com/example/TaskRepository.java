@@ -16,6 +16,10 @@ public class TaskRepository {
         .findAndAddModules()
         .build();
 
+    public void add(List<TaskItem> taskItems, TaskItem newTaskItem) {
+        taskItems.add(newTaskItem);
+    }
+
     public void save(List<TaskItem> taskItems) {
         try {
             String jsonData = mapper.writeValueAsString(taskItems);

@@ -134,19 +134,7 @@ public class MainController {
 
         //追加ボタン
         addBtn.setOnAction(e -> {
-            LocalDate deadline = deadlinePicker.getValue();
-            int priority = Integer.parseInt(priorityField.getText());
-            String course = courseField.getText();
-            String content = contentField.getText();
-
-            TaskItem taskItem = new TaskItem(deadline, priority, course, content);
-            tableView.getItems().add(taskItem);
-
-            // 入力文字をすべてクリア
-            deadlinePicker.setValue(null);
-            priorityField.clear();
-            courseField.clear();
-            contentField.clear();
+            add();
         });
 
         //保存ボタン
@@ -162,4 +150,20 @@ public class MainController {
 
         });
     };
+
+    public void add(){
+        LocalDate deadline = deadlinePicker.getValue();
+        int priority = Integer.parseInt(priorityField.getText());
+        String course = courseField.getText();
+        String content = contentField.getText();
+
+        TaskItem taskItem = new TaskItem(deadline, priority, course, content);
+        taskRepository.add(tableView.getItems(), taskItem);
+
+        // 入力文字をすべてクリア
+        deadlinePicker.setValue(null);
+        priorityField.clear();
+        courseField.clear();
+        contentField.clear();
+    }
 }
