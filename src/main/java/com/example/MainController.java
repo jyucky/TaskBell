@@ -121,11 +121,7 @@ public class MainController {
         }
     }
 
-    private static final String FILE_PATH = "TaskData.json";
-
-    private final ObjectMapper mapper = JsonMapper.builder()
-        .findAndAddModules()
-        .build();
+    private final TaskRepository taskRepository = new TaskRepository();
 
     @FXML
     private void initialize() {
@@ -134,7 +130,7 @@ public class MainController {
         courseColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, String>("course"));
         contentColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, String>("content"));
 
-        load(); //起動時の自動ロード
+        tableView.getItems().addAll(taskRepository.load()); //起動時の自動ロード
 
         //追加ボタン
         addBtn.setOnAction(e -> {
@@ -155,43 +151,15 @@ public class MainController {
 
         //保存ボタン
         saveBtn.setOnAction(e -> {
-            save(tableView.getItems());
+            taskRepository.save(tableView.getItems());
         });
 
         //削除ボタン
         delBtn.setOnAction(e -> {
-            delete();
+            TaskItem selectedItems = tableView.getSelectionModel().getSelectedItem();
+            taskRepository.delete(tableView.getItems(), selectedItems);
+            tableView.getSelectionModel().clearSelection();
+
         });
     };
-
-    public void save(List<TaskItem> taskItems) {
-        try {
-            String jsonData = mapper.writeValueAsString(taskItems);
-            Files.writeString(Path.of(FILE_PATH), jsonData);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void load(){
-        if (!Files.exists(Path.of(FILE_PATH))) {
-            return;
-        }
-        try{
-            String jsonData = Files.readString(Path.of(FILE_PATH));
-            List<TaskItem> taskItems = mapper.readValue(jsonData, new TypeReference<List<TaskItem>>() {});
-            tableView.getItems().addAll(taskItems);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void delete(){
-        TaskItem selectedItems = tableView.getSelectionModel().getSelectedItem();
-        if (selectedItems != null) {
-            tableView.getItems().remove(selectedItems);
-            tableView.getSelectionModel().clearSelection();
-        }
-    }
 }
