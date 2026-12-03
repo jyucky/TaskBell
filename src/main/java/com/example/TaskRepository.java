@@ -2,6 +2,7 @@ package com.example;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -31,16 +32,20 @@ public class TaskRepository {
 
     public List<TaskItem> load() {
         if (!Files.exists(Path.of(FILE_PATH))) {
-            return null;
+            return new ArrayList<>();
         }
         try{
             String jsonData = Files.readString(Path.of(FILE_PATH));
-            return mapper.readValue(jsonData, new TypeReference<List<TaskItem>>() {});
-            
+            List<TaskItem> tasks = mapper.readValue(jsonData, new TypeReference<List<TaskItem>>() {});
+            if (tasks != null) {
+                return tasks;
+            }else {
+                return new ArrayList<>();
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null;
+        return new ArrayList<>();
     }
     
     public void delete(List<TaskItem> taskItems, TaskItem selectedTaskItem){
