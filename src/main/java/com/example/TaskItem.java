@@ -7,6 +7,7 @@ public class TaskItem {
     private int priority;
     private String course;
     private String content;
+    private boolean completed;
 
     public TaskItem() {
     }
@@ -35,6 +36,10 @@ public class TaskItem {
         return content;
     }
 
+    public boolean isCompleted() {
+        return completed;
+    }
+
     // setter
     public void setDeadline(LocalDate deadline) {
         this.deadline = deadline;
@@ -50,5 +55,8 @@ public class TaskItem {
 
     public void setContent(String content) {
         this.content = content;
+    }
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
     }
 }

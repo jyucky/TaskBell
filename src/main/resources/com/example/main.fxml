@@ -16,7 +16,7 @@
           <TableColumn fx:id="priorityColumn" prefWidth="50.4000244140625" text="優先度" />
             <TableColumn fx:id="courseColumn" prefWidth="243.9999542236328" text="講義名" />
             <TableColumn fx:id="contentColumn" minWidth="3.199951171875" prefWidth="292.7999267578125" text="内容" />
-            <TableColumn fx:id="completeColumn" prefWidth="42.4000244140625" text="完了" />
+            <TableColumn fx:id="completedColumn" prefWidth="42.4000244140625" text="完了" />
         </columns>
       </TableView>
       <Label fx:id="dealinelabel" layoutX="14.0" layoutY="421.0" text="期限日" />

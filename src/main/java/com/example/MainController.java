@@ -29,7 +29,7 @@ public class MainController {
     private TableColumn<TaskItem, String> contentColumn;
 
     @FXML
-    private TableColumn completeColumn;
+    private TableColumn<TaskItem, Boolean> completedColumn;
 
     @FXML
     private Label dealinelabel;
@@ -72,20 +72,23 @@ public class MainController {
         priorityColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, Integer>("priority"));
         courseColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, String>("course"));
         contentColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, String>("content"));
+        completedColumn.setCellValueFactory(new PropertyValueFactory<TaskItem, Boolean>("completed"));
+
+        completedColumn.setCellFactory(col -> new CreateCheckbox());
 
         tableView.getItems().addAll(taskRepository.load()); //起動時の自動ロード
 
-        //追加ボタン
+        // 追加ボタン
         addBtn.setOnAction(e -> {
             add();
         });
 
-        //保存ボタン
+        // 保存ボタン
         saveBtn.setOnAction(e -> {
             taskRepository.save(tableView.getItems());
         });
 
-        //削除ボタン
+        // 削除ボタン
         delBtn.setOnAction(e -> {
             TaskItem selectedItems = tableView.getSelectionModel().getSelectedItem();
             taskRepository.delete(tableView.getItems(), selectedItems);
@@ -94,7 +97,7 @@ public class MainController {
         });
     };
 
-    public void add(){
+    public void add() {
         LocalDate deadline = deadlinePicker.getValue();
         int priority = Integer.parseInt(priorityField.getText());
         String course = courseField.getText();
