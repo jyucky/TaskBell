@@ -1,0 +1,2 @@
+- `public LocalDate getDeadline()`, `public int getPriority()`, `public String getCourse()`, `public String getContent()`が該当する
+- フィールドがprivateのため、外部から保存された値を読みために必要

@@ -3,6 +3,11 @@
 - JSONの読み込み処理にsplitを使うと記述が複雑になるので書き込み、読み込み共に[[Jacksonライブラリ]]を使用する。
 
 ### 詳細
+- TaskItem.java(消す)
+	- JavaFXの画面とデータをリアルタイムに連動させるためのもの。
+	- JavaFX Propertyを使い、データを自動同期している。
+	- `StringProperty`や`BooleanProperty`は値の変更を監視できる。
+
 - Tableview
 	- 1行分のデータオブジェクトを作り、それをテーブルのリストに追加する仕組み
 	- `TableView<TaskItem>`は、このテーブルの行が何のオブジェクトかを示す。
@@ -23,15 +28,9 @@
 		- なしだとMainControllerに紐づいてしまう。単独で `new TaskItem()` を呼べなくなる
 		- staticを付けると単独で`new TaskItem()`を呼ぶことが出来る
 
-- getter
-	- `public LocalDate getDeadline()`, `public int getPriority()`, `public String getCourse()`, `public String getContent()`が該当する
-	- フィールドがprivateのため、外部から保存された値を読みために必要
+- [[getter]]
 
-- setter
-	- `public void setDeadline(LocalDate deadline) {}`,`public void setPriority(int priority) {}`,`public void setCourse(String course) {}`,`public void setContent(String content) {}`が該当
-	- JacksonがJSONを読み込むのに必要。
-	- 空のコンストラクタ(`new TaskItem()`)を呼んで、空のインスタンスを作成する。そのため`public TaskItem()`が必要になる。
-	- JSONから読み取った値を、setterを使い、代入していく。これにより起動時に表が作成される。
+- [[setter]]
 
 - setCellValueFactory
 	- この列のセルにどの行の値を表示するのかを決める
@@ -46,6 +45,12 @@
 	- TaskItemのものを複数件入れることが出来る。
 	- `taskItems`変数名。このリストに付けた名前
 
-- `save(tableView.getItems());`
-	- tableViewの全データを丸ごとsaveメソッドへ渡す。
+- [[追加処理]]
 
+- [[保存処理]]
+
+- [[読込処理]]
+
+- [[削除処理]]
+
+- [[完了チェックボックス]]

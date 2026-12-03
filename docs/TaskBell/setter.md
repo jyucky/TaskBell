@@ -1,0 +1,4 @@
+- `public void setDeadline(LocalDate deadline) {}`,`public void setPriority(int priority) {}`,`public void setCourse(String course) {}`,`public void setContent(String content) {}`が該当
+- JacksonがJSONを読み込むのに必要。
+- 空のコンストラクタ(`new TaskItem()`)を呼んで、空のインスタンスを作成する。そのため`public TaskItem()`が必要になる。
+- JSONから読み取った値を、setterを使い、代入していく。これにより起動時に表が作成される。
