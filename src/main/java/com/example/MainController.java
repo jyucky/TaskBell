@@ -157,6 +157,9 @@ public class MainController {
         String course = courseField.getText();
         String content = contentField.getText();
 
+        if (deadline == null || course.isEmpty() || content.isEmpty()) {
+            return;
+        }
         TaskItem taskItem = new TaskItem(deadline, priority, course, content);
         taskRepository.add(tableView.getItems(), taskItem);
 
