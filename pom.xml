@@ -122,12 +122,12 @@
           <!-- for debug -->
           <!-- <winConsole>true</winConsole> -->
           <!-- Options for MSI -->
-          <!--
+          
             <winDirChooser>true</winDirChooser>
             <winMenu>true</winMenu>
             <winShortcut>true</winShortcut>
             <winShortcutPrompt>true</winShortcutPrompt>
-            -->
+            
         </configuration>
       </plugin>
     </plugins>
@@ -144,7 +144,7 @@
       <properties>
         <!-- APP_IMAGE or MSI-->
         <!-- If you choose MSI, install WiX and set the path -->
-        <jpackage.type>APP_IMAGE</jpackage.type>
+        <jpackage.type>MSI</jpackage.type>
       </properties>
       <build>
         <plugins>
