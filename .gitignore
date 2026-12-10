@@ -1,1 +1,3 @@
 /target
+# 生成したjsonファイルを除外
+TaskData.json 
