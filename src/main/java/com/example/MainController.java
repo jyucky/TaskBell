@@ -78,6 +78,9 @@ public class MainController {
 
         tableView.getItems().addAll(taskRepository.load()); //起動時の自動ロード
 
+        DeadlineNotifier notifier = new DeadlineNotifier();
+        notifier.deadlineNotify(tableView.getItems());
+
         // 追加ボタン
         addBtn.setOnAction(e -> {
             add();
